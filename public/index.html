@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA STORE</title>
+</head>
+<body>
+  <h1>AURA STORE</h1>
+  <p>Discover and explore our apps.</p>
+  <div id="apps">Loading apps...</div>
+
+  <script>
+    fetch("/api/apps")
+      .then(response => response.json())
+      .then(apps => {
+        const container = document.getElementById("apps");
+        container.innerHTML = "";
+        apps.forEach(app => {
+          const item = document.createElement("div");
+          const title = document.createElement("h2");
+          title.textContent = app.name;
+          const link = document.createElement("a");
+          link.href = app.url;
+          link.textContent = "Open App";
+          item.append(title, link);
+          container.appendChild(item);
+        });
+      });
+  </script>
+</body>
+</html>
