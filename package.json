@@ -1,0 +1,12 @@
+{
+  "name": "aura-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AURA STORE public app directory and admin panel",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
