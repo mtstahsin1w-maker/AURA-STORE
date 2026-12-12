@@ -32,3 +32,110 @@ document.getElementById("login").onsubmit = async function(e) {
 </script>
 </body>
 </html>
+<button type="button" class="show-password" onclick="togglePassword()">Show</button>
+</div>
+</div>
+
+<button type="submit" id="loginButton">Log In</button>
+<div id="message"></div>
+
+</form>
+</div>
+
+<p class="footer">© 2026 AURA STORE. All rights reserved.</p>
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const button = document.querySelector(".show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+document.getElementById("login").onsubmit = async function(e) {
+    e.preventDefault();
+
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    button.disabled = true;
+    button.textContent = "Signing In...";
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.ok) {
+            message.style.color = "#00ffad";
+            message.textContent = "Login successful!";
+        } else {
+            message.style.color = "#ff6b9d";
+            message.textContent = result.error || "Login failed.";
+        }
+    } catch (error) {
+        message.style.color = "#ff6b9d";
+        message.textContent = "Connection error. Please try again.";
+    }
+
+    button.disabled = false;
+    button.textContent = "Log In";
+};
+</script>
+
+<style>
+#loginButton {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00c6ff, #a100ff, #ff4ecd);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(161,0,255,.3);
+}
+
+#loginButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,229,255,.4);
+}
+
+#loginButton:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 17px;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #b7a6d9;
+}
+</style>
+
+</body>
+</html>
