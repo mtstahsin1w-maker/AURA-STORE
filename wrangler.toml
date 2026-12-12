@@ -10,4 +10,4 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "aura-store-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "18268636-7e05-4f99-8ac1-00c19dea8a58"
